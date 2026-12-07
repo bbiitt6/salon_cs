@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Beauty Salon</title>
+<style>
+/* ===== ستايل مشترك لكل الصفحات: غيّري هنا وتتغير الكل ===== */
+:root{--pink:#ee6699;--pink-light:#ffe3ed;--lilac:#e8ddfa;--mint:#d9f5ec;--peach:#ffebdc;--bg:#fff7fa;--ink:#3a2a40;--gray:#99879e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#f3e6ec;font-family:Inter,Arial,sans-serif;color:var(--ink)}
+/* .screen = شاشة الجوال */
+.screen{width:390px;min-height:100vh;background:var(--bg);padding:48px 24px 24px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:26px}h2{margin:0;font-size:17px}
+.muted{color:var(--gray);font-size:13px;margin:0}
+.center{text-align:center}
+/* البطاقة */
+.card{background:#fff;border-radius:22px;padding:16px;display:flex;align-items:center;gap:14px}
+.card .text{flex:1}.card b{display:block;font-size:16px}
+.why{color:var(--pink);font-size:12px;font-weight:600}
+.icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--pink);flex:none}
+/* الأزرار */
+.btn{display:block;text-align:center;text-decoration:none;border:none;border-radius:18px;padding:16px;background:var(--pink);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.btn.light{background:var(--pink-light);color:var(--pink)}
+.chip{display:inline-block;text-decoration:none;border:1.5px solid var(--pink-light);background:#fff;color:var(--ink);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.sel{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip.off{background:#eee;color:#aaa;cursor:not-allowed}
+.small-btn{background:var(--pink);color:#fff;border-radius:14px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none}
+.tag{align-self:flex-start;background:var(--pink-light);color:var(--pink);padding:6px 12px;border-radius:12px;font-size:12px;font-weight:600;text-decoration:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.spacer{flex:1}
+/* حقول الإدخال */
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--gray)}
+input{padding:14px 16px;border:1.5px solid var(--pink-light);border-radius:16px;font-size:15px;outline:none}
+input:focus{border-color:var(--pink)}
+/* شريط التنقل السفلي */
+.nav{display:flex;justify-content:space-between;background:#fff;border-radius:24px;padding:10px 12px}
+.nav a{padding:10px 16px;border-radius:18px;font-size:13px;font-weight:600;color:var(--gray);text-decoration:none}
+.nav a.active{background:var(--pink);color:#fff}
+.illustration{width:160px;height:160px;margin:0 auto;border-radius:50%;background:var(--pink-light);display:grid;place-items:center;font-size:72px}
+.back{align-self:flex-start;background:#fff;color:var(--pink);padding:6px 12px;border-radius:12px;font-size:13px;font-weight:600;text-decoration:none}
+
+.bubble{max-width:75%;padding:12px 16px;border-radius:20px;font-size:14px}.bot{background:#fff;align-self:flex-start}.me{background:var(--pink);color:#fff;align-self:flex-end}
+.bar{width:36px;background:var(--pink-light);border-radius:10px;position:relative}.bar.peak{background:var(--pink)}.bar i{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:var(--gray)}
+/* التطبيق كله في ملف واحد: كل شاشة = div له id، ونعرض شاشة وحدة بس */
+.screen{display:none}
+.screen.active{display:flex}
+</style></head>
+<body>
+<div class="screen" id="login">
+  <!-- كل صفحة = ملف HTML. الروابط <a href> هي اللي تنقلك بين الصفحات -->
+  <div class="illustration">💄</div>
+  <h1 class="center">Smart Beauty Salon</h1>
+  <p class="muted center" style="font-size:15px">Book your glow in a few taps</p>
+  <form id="loginForm" style="display:flex;flex-direction:column;gap:14px">
+    <label>Email<input type="email" placeholder="you@email.com" required></label>
+    <label>Password<input type="password" id="password" placeholder="••••••••" required></label>
+    <p id="error" style="color:#d33;font-size:13px;margin:0"></p>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+  <a class="center" href="#" style="color:var(--pink);font-weight:600;font-size:14px;text-decoration:none">New here? Create an account</a>
+</div>
+<div class="screen" id="home">
+  <h1>Hi Btool</h1>
+  <div class="card" style="background:var(--lilac)"><div class="icon" style="background:#fff">H</div>
+    <div class="text"><p class="muted">Your last visit</p><b>Hair coloring · 3 weeks ago</b></div></div>
+  <a class="tag" href="#recommendations">AI picks for you &gt; See all</a>
+  <h2>Because you colored your hair</h2>
+  <div class="card"><div class="icon" style="background:var(--pink-light)">C</div><div class="text"><b>Color-care treatment</b><p class="muted">45 min · 130 SAR</p><span class="why">Protects your color</span></div><a class="small-btn" href="#book">Book</a></div>
+  <div class="card"><div class="icon" style="background:var(--peach)">R</div><div class="text"><b>Root touch-up</b><p class="muted">90 min · 180 SAR</p><span class="why">Due in about 4 weeks</span></div><a class="small-btn" href="#book">Book</a></div>
+  <div class="card"><div class="icon" style="background:var(--mint)">G</div><div class="text"><b>Gloss and toner</b><p class="muted">30 min · 90 SAR</p><span class="why">Keeps shade fresh</span></div><a class="small-btn" href="#book">Book</a></div>
+  <h2>Because you booked a manicure</h2>
+  <div class="card"><div class="icon" style="background:var(--lilac)">N</div><div class="text"><b>Gel nail refill</b><p class="muted">45 min · 80 SAR</p><span class="why">Time for a refresh</span></div><a class="small-btn" href="#book">Book</a></div>
+  <div class="spacer"></div>
+  <div class="nav">
+    <a href="#home" class="active">Home</a>
+    <a href="#book" >Book</a>
+    <a href="#chat" >Chat</a>
+    <a href="#manager">Profile</a>
+  </div>
+</div>
+<div class="screen" id="recommendations">
+  <a class="back" href="#home">&lt; Back</a>
+  <h1>AI recommendations</h1>
+  <div class="card" style="background:var(--lilac)"><p class="muted" style="color:var(--ink)">We read your booking history and rank services. Best matches come first.</p></div>
+  <div class="card"><div class="icon" style="background:var(--pink);color:#fff">1</div><div class="text"><b>Color-care treatment</b><p class="muted">You colored your hair 3 weeks ago</p></div><span class="tag">95% match</span></div>
+  <div class="card"><div class="icon" style="background:var(--peach)">2</div><div class="text"><b>Root touch-up</b><p class="muted">Due about 4 weeks after coloring</p></div><span class="tag">88% match</span></div>
+  <div class="card"><div class="icon" style="background:var(--lilac)">3</div><div class="text"><b>Gel nail refill</b><p class="muted">You booked a manicure last month</p></div><span class="tag">80% match</span></div>
+  <div class="card"><div class="icon" style="background:var(--mint)">4</div><div class="text"><b>Gloss and toner</b><p class="muted">Keeps your shade fresh</p></div><span class="tag">72% match</span></div>
+  <div class="card" style="background:var(--peach);display:block"><b style="font-size:13px">New client, no history?</b><p class="muted">We show the most popular services instead.</p></div>
+  <div class="spacer"></div>
+  <a class="btn" href="#book">Book top pick</a>
+</div>
+<div class="screen" id="book">
+  <h1>Book a visit</h1>
+  <p class="muted">1. Service</p>
+  <div class="row group"><span class="chip sel">Hair</span><span class="chip">Nails</span><span class="chip">Facial</span></div>
+  <p class="muted">2. Pick a day</p>
+  <div class="row group"><span class="chip">Mon</span><span class="chip sel">Tue</span><span class="chip">Wed</span><span class="chip">Thu</span></div>
+  <p class="muted">3. Free times</p>
+  <div class="row group"><span class="chip">10:00</span><span class="chip off">11:00</span><span class="chip sel">12:30</span><span class="chip">2:00</span><span class="chip">3:30</span><span class="chip">5:00</span></div>
+  <p class="muted">Greyed times are unavailable</p>
+  <div class="spacer"></div>
+  <a class="btn" href="#payment">Continue to payment</a>
+  <div class="nav">
+    <a href="#home" >Home</a>
+    <a href="#book" class="active">Book</a>
+    <a href="#chat" >Chat</a>
+    <a href="#manager">Profile</a>
+  </div>
+</div>
+<div class="screen" id="payment">
+  <h1>Review and pay</h1>
+  <div class="card" style="display:block;line-height:2">
+    <div style="display:flex;justify-content:space-between"><span class="muted">Service</span><b style="font-size:14px">Hair Styling</b></div>
+    <div style="display:flex;justify-content:space-between"><span class="muted">Date</span><b style="font-size:14px">Tue, 12:30</b></div>
+    <div style="display:flex;justify-content:space-between"><span class="muted">Stylist</span><b style="font-size:14px">Lina</b></div>
+    <div style="display:flex;justify-content:space-between"><span class="muted">Total</span><b style="font-size:14px;color:var(--pink)">120 SAR</b></div>
+  </div>
+  <label>Card number<input placeholder="•••• •••• •••• ••••" inputmode="numeric"></label>
+  <div class="spacer"></div>
+  <a class="btn" href="#confirmed">Pay 120 SAR</a>
+</div>
+<div class="screen" id="confirmed">
+  <div class="spacer"></div>
+  <div class="icon" style="width:110px;height:110px;margin:0 auto;background:var(--pink);color:#fff;font-size:52px">✓</div>
+  <h1 class="center">Booking confirmed</h1>
+  <p class="center" style="color:var(--pink);font-weight:600;margin:0">Appointment ID #BK-1024</p>
+  <p class="muted center">Tue at 12:30 · Hair Styling</p>
+  <div class="illustration">💅</div>
+  <div class="spacer"></div>
+  <a class="btn light" href="#home">Back to home</a>
+</div>
+<div class="screen" id="chat">
+  <h1>Salon assistant</h1>
+  <div id="messages" style="display:flex;flex-direction:column;gap:10px">
+    <div class="bubble bot">Hi! How can I help you today?</div>
+    <div class="bubble me">Do you have a free slot tomorrow?</div>
+    <div class="bubble bot">Yes! Tomorrow at 10:00 and 2:00 are free.</div>
+  </div>
+  <div class="spacer"></div>
+  <form id="chatForm" style="display:flex;gap:8px"><input id="msg" placeholder="Type a message..." style="flex:1"><button class="btn" style="padding:0 18px">Send</button></form>
+  <div class="nav">
+    <a href="#home" >Home</a>
+    <a href="#book" >Book</a>
+    <a href="#chat" class="active">Chat</a>
+    <a href="#manager">Profile</a>
+  </div>
+
+</div>
+<div class="screen" id="manager">
+  <h1>Manager dashboard</h1>
+  <p class="muted">Peak hours today</p>
+  <div class="card" style="display:block">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;height:140px">
+      <div class="bar" style="height:50px"><i>10</i></div><div class="bar peak" style="height:90px"><i>12</i></div><div class="bar peak" style="height:120px"><i>2</i></div><div class="bar" style="height:70px"><i>4</i></div><div class="bar" style="height:40px"><i>6</i></div>
+    </div>
+    <p class="why" style="margin:22px 0 0">Busiest: 2 PM</p>
+  </div>
+  <p class="muted">Today</p>
+  <div class="card"><div class="icon" style="background:var(--pink-light)"></div><div class="text"><b>Hair Styling</b><p class="muted">10:00 · Sara</p></div></div>
+  <div class="card"><div class="icon" style="background:var(--lilac)"></div><div class="text"><b>Manicure</b><p class="muted">11:30 · Noor</p></div></div>
+  <div class="card"><div class="icon" style="background:var(--mint)"></div><div class="text"><b>Facial Glow</b><p class="muted">2:00 · Reem</p></div></div>
+  <div class="spacer"></div>
+  <a class="btn" href="#">Manage staff shifts</a>
+  <a class="btn light" href="#home">Back to client app</a>
+  
+</div>
+<script>
+// ===== التنقل: الرابط #home يعرض الشاشة اللي id حقها home =====
+function show(){
+  var id=(location.hash||'#login').slice(1);
+  var target=document.getElementById(id)||document.getElementById('login');
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  target.classList.add('active');
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+
+// ===== الدخول =====
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(document.getElementById('password').value.length<6){
+    document.getElementById('error').textContent='Password must be at least 6 characters';
+  }else{ location.hash='#home'; }
+});
+
+// ===== الحجز: اختيار الأوقات =====
+document.querySelectorAll('.group').forEach(function(g){
+  g.querySelectorAll('.chip:not(.off)').forEach(function(c){
+    c.addEventListener('click',function(){
+      g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});
+      c.classList.add('sel');
+    });
+  });
+});
+
+// ===== الشات =====
+document.getElementById('chatForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var box=document.getElementById('messages'), input=document.getElementById('msg');
+  if(!input.value.trim())return;
+  var m=document.createElement('div'); m.className='bubble me'; m.textContent=input.value; box.appendChild(m);
+  input.value='';
+  setTimeout(function(){var r=document.createElement('div'); r.className='bubble bot'; r.textContent='Got it! I will check that for you.'; box.appendChild(r);},700);
+});
+</script>
+</body></html>
